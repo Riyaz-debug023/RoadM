@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Roadmap Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0f172a, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1300px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input,
+        select,
+        textarea {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #64748b;
+            box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.2);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #334155;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .generate-btn:hover {
+            background: #475569;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .output-header h2 {
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toggle-view {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .toggle-view button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-view button.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .placeholder-text {
+            text-align: center;
+            color: #475569;
+            padding: 4rem 0;
+            font-size: 0.95rem;
+        }
+
+        #loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+            gap: 1rem;
+            color: #64748b;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-top-color: #64748b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .timeline-view {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-view::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .milestone {
+            display: flex;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .milestone-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            color: #94a3b8;
+        }
+
+        .milestone-content {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1.5rem;
+            flex-grow: 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .milestone-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f8fafc;
+            letter-spacing: -0.02em;
+        }
+
+        .milestone-salary {
+            color: #38bdf8;
+            font-size: 0.85rem;
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .milestone-unlock {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .milestone-metrics {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .metric-badge {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-badge span {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .milestone.blur-1 .milestone-content {
+            opacity: 0.85;
+        }
+
+        .milestone.blur-1 .milestone-unlock {
+            filter: blur(1px);
+        }
+
+        .milestone.blur-2 .milestone-content {
+            opacity: 0.65;
+        }
+
+        .milestone.blur-2 .milestone-unlock {
+            filter: blur(2px);
+        }
+
+        .milestone.blur-3 .milestone-content {
+            opacity: 0.45;
+        }
+
+        .milestone.blur-3 .milestone-unlock {
+            filter: blur(3px);
+        }
+
+        .milestone:hover .milestone-content {
+            opacity: 1;
+            border-color: rgba(56, 189, 248, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 0 15px rgba(56, 189, 248, 0.05);
+        }
+
+        .milestone:hover .milestone-unlock {
+            filter: blur(0);
+            color: #cbd5e1;
+        }
+
+        .json-view {
+            background: #020617;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .json-view pre {
+            color: #cbd5e1;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .demo-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .demo-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .input-error {
+            color: #fbbf24;
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+        }
+
+        input.invalid, select.invalid, textarea.invalid {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.15);
+        }
+
+        .result-panel {
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-status-pass, .result-status-fail {
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .result-status-pass {
+            background: rgba(52, 211, 153, 0.15);
+            color: #a7f3d0;
+        }
+
+        .result-status-fail {
+            background: rgba(248, 113, 113, 0.15);
+            color: #fecaca;
+        }
+
+        .summary-note {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Pathfinder AI</h1>
+            <p>Practical & Grounded Career Progression Engine</p>
+        </header>
+
+        <main>
+            <section class="input-panel glass">
+                <h2>User Profile Context</h2>
+                <div class="demo-profiles" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <button type="button" class="demo-btn" data-demo="cs_student">CS Student → Software
+                        Engineer</button>
+                    <button type="button" class="demo-btn" data-demo="delivery_partner">Delivery Partner → Data
+                        Entry</button>
+                    <button type="button" class="demo-btn" data-demo="qa_tester">Manual QA → Automation</button>
+                    <button type="button" class="demo-btn" data-demo="cs_exec">Customer Support → Business Analyst</button>
+                    <button type="button" class="demo-btn" data-demo="bcom_grad">BCom Grad → HR Exec</button>
+                </div>
+                
+                <button type="button" id="run-tests-btn" class="demo-btn" style="border-color: #f59e0b; color: #f59e0b; margin-bottom: 1.5rem;">Run Internal Tests (Console)</button>
+
+                <form id="generator-form">
+                    <div class="form-group">
+                        <label>ICP Type</label>
+                        <select id="icp_type">
+                            <option value="high_wage">High Wage (Tech/Eng/Product)</option>
+                            <option value="low_wage">Low Wage (Ops/Support/Gig)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Role (Reality)</label>
+                        <input type="text" id="current_role" value="Manual QA Tester" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Target Role (Goal)</label>
+                        <input type="text" id="target_role" value="Automation Engineer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Urgency Level</label>
+                        <select id="urgency">
+                            <option value="3">LOW urgency (2-4 months - deeper learning)</option>
+                            <option value="6">MEDIUM urgency (4-6 months - balanced)</option>
+                            <option value="9" selected>HIGH urgency (6-12 months - job readiness)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Existing Skills & Tools</label>
+                        <input type="text" id="skills" value="Jira, Postman, Basic HTML" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Primary Language</label>
+                        <select id="language">
+                            <option value="en">English (Professional Focus)</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vision, Confidence & Limitations</label>
+                        <textarea id="vision" rows="4"
+                            required>Wants to stop doing repetitive manual tests. Intimidated by complex code. Feels left behind by backend developers.</textarea>
+                    </div>
+
+                    <button type="submit" class="generate-btn">Generate Practical Roadmap</button>
+                </form>
+            </section>
+
+            <section class="output-panel glass">
+                <div class="output-header">
+                    <h2>Generated Pipeline</h2>
+                    <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                        <div class="toggle-view">
+                            <button id="view-timeline" class="active" type="button">Visual Timeline</button>
+                            <button id="view-json" type="button">STRICT JSON</button>
+                        </div>
+                        <button id="run-tests" type="button" class="demo-btn">Run internal test suite</button>
+                    </div>
+                </div>
+
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Synthesizing grounded roadmap data...</p>
+                </div>
+
+                <div id="timeline-container" class="timeline-view">
+                    <div class="placeholder-text">Submit the context form to generate a deeply personalized JSON
+                        response and visual roadmap.</div>
+                </div>
+
+                <div id="json-container" class="json-view hidden">
+                    <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1rem;">
+                        <button type="button" id="copy-json" class="generate-btn"
+                            style="width: auto; padding: 0.4rem 0.8rem; margin: 0; font-size: 0.85rem;">Copy
+                            JSON</button>
+                        <button type="button" id="download-json" class="generate-btn"
+                            style="width: auto; padding: 0.4rem 0.8rem; margin: 0; font-size: 0.85rem;">Download
+                            JSON</button>
+                    </div>
+                    <pre><code id="json-output"></code></pre>
+                </div>
+                
+                <div id="explanation-panel" class="json-view hidden" style="margin-top:1.25rem;">
+                    <h3 style="margin-bottom:0.75rem; color:#cbd5e1; font-size:1rem;">Why this roadmap?</h3>
+                    <ul id="explanation-list" style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin:0; padding-left:1.2rem;">
+                    </ul>
+                </div>
+                <div id="test-results" class="result-panel hidden"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

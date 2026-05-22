@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Roadmap Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Pathfinder AI</h1>
+            <p>Practical & Grounded Career Progression Engine</p>
+        </header>
+        
+        <main>
+            <section class="input-panel glass">
+                <h2>User Profile Context</h2>
+                <form id="generator-form">
+                    <div class="form-group">
+                        <label>ICP Type</label>
+                        <select id="icp_type">
+                            <option value="high_wage">High Wage (Tech/Eng/Product)</option>
+                            <option value="low_wage">Low Wage (Ops/Support/Gig)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Current Role (Reality)</label>
+                        <input type="text" id="current_role" value="Manual QA Tester" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Target Role (Goal)</label>
+                        <input type="text" id="target_role" value="Automation Engineer" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Urgency Level</label>
+                        <select id="urgency">
+                            <option value="1">High Urgency (Needs job in 1-3 Months)</option>
+                            <option value="6" selected>Low Urgency (Wants to transition over 6+ Months)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Existing Skills & Tools</label>
+                        <input type="text" id="skills" value="Jira, Postman, Basic HTML" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Primary Language</label>
+                        <select id="language">
+                            <option value="en">English (Professional Focus)</option>
+                            <option value="hi">Hindi/Hinglish (Accessible Focus)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vision, Confidence & Limitations</label>
+                        <textarea id="vision" rows="4" required>Wants to stop doing repetitive manual tests. Intimidated by complex code. Feels left behind by backend developers.</textarea>
+                    </div>
+
+                    <button type="submit" class="generate-btn">Generate Practical Roadmap</button>
+                </form>
+            </section>
+            
+            <section class="output-panel glass">
+                <div class="output-header">
+                    <h2>Generated Pipeline</h2>
+                    <div class="toggle-view">
+                        <button id="view-timeline" class="active">Visual Timeline</button>
+                        <button id="view-json">STRICT JSON</button>
+                    </div>
+                </div>
+                
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Synthesizing grounded roadmap data...</p>
+                </div>
+
+                <div id="timeline-container" class="timeline-view">
+                    <div class="placeholder-text">Submit the context form to generate a deeply personalized JSON response and visual roadmap.</div>
+                </div>
+
+                <div id="json-container" class="json-view hidden">
+                    <pre><code id="json-output"></code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
